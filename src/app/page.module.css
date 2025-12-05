@@ -1,0 +1,210 @@
+.main {
+  min-height: 100vh;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+}
+
+.hero_content h1 {
+  font-size: 2.5rem;
+  margin: 0 0 1rem 0;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.hero_content p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.hero_image {
+  position: relative;
+  height: 300px;
+}
+
+.floating_shape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.cta_buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.primary_btn,
+.secondary_btn,
+.large_btn {
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.primary_btn,
+.large_btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.primary_btn:hover,
+.large_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.secondary_btn {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+
+.secondary_btn:hover {
+  background: #f8fafc;
+}
+
+.features {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 3rem;
+  color: #1f2937;
+}
+
+.features_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.feature_card {
+  background: white;
+  padding: 2rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.feature_card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.feature_icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.feature_card h3 {
+  color: #1f2937;
+  margin: 1rem 0;
+}
+
+.feature_card p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.skill_cloud_section {
+  padding: 4rem 2rem;
+  background: #f9fafb;
+  margin: 2rem 0;
+}
+
+.skill_cloud_section h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.skill_cloud_section p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.cta_section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 1rem;
+}
+
+.cta_section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cta_section p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.large_btn {
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  background: white;
+  color: #667eea;
+}
+
+.large_btn:hover {
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 2rem 1rem;
+  }
+
+  .hero_content h1 {
+    font-size: 1.8rem;
+  }
+
+  .features {
+    padding: 2rem 1rem;
+  }
+
+  .features h2 {
+    font-size: 1.5rem;
+  }
+
+  .cta_section {
+    margin: 0 1rem;
+  }
+}

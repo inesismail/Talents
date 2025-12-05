@@ -1,65 +1,102 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { useUser } from "@/hooks/useUser";
+import SkillCloud from "@/components/SkillCloud";
+import styles from "./page.module.css";
 
 export default function Home() {
+  const { user, loading } = useUser();
+
+  const handleSkillClick = (skill: string) => {
+    // Navigate to discover page with skill filter
+    window.location.href = `/discover?skill=${encodeURIComponent(skill)}`;
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className={styles.main}>
+      <section className={styles.hero}>
+        <div className={styles.hero_content}>
+          <h1>Bienvenue sur la Carte des Talents CESI</h1>
+          <p>
+            Connectez-vous avec les talents de la communauté, partagez vos
+            compétences et trouvez vos futurs collaborateurs.
           </p>
+
+          {!loading && !user ? (
+            <div className={styles.cta_buttons}>
+              <Link href="/auth/signup" className={styles.primary_btn}>
+                Créer mon Profil
+              </Link>
+              <Link href="/discover" className={styles.secondary_btn}>
+                Explorer les Talents
+              </Link>
+            </div>
+          ) : (
+            <div className={styles.cta_buttons}>
+              <Link href="/dashboard" className={styles.primary_btn}>
+                Mon Tableau de Bord
+              </Link>
+              <Link href="/discover" className={styles.secondary_btn}>
+                Découvrir les Talents
+              </Link>
+            </div>
+          )}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className={styles.hero_image}>
+          <div className={styles.floating_shape}></div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className={styles.features}>
+        <h2>Comment ça marche ?</h2>
+
+        <div className={styles.features_grid}>
+          <div className={styles.feature_card}>
+            <div className={styles.feature_icon}>👤</div>
+            <h3>Créez votre Profil</h3>
+            <p>Présentez vos compétences, vos passions et vos projets</p>
+          </div>
+
+          <div className={styles.feature_card}>
+            <div className={styles.feature_icon}>🔍</div>
+            <h3>Découvrez les Talents</h3>
+            <p>Explorez les profils de la communauté CESI</p>
+          </div>
+
+          <div className={styles.feature_card}>
+            <div className={styles.feature_icon}>🤝</div>
+            <h3>Connectez-vous</h3>
+            <p>Proposez une collaboration et trouvez vos complices</p>
+          </div>
+
+          <div className={styles.feature_card}>
+            <div className={styles.feature_icon}>⭐</div>
+            <h3>Soyez Verified</h3>
+            <p>Gagnez le badge Talent Verified</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.skill_cloud_section}>
+        <h2>Nuage de Compétences</h2>
+        <p>Cliquez sur une compétence pour voir qui la maîtrise</p>
+        <SkillCloud onSkillClick={handleSkillClick} />
+      </section>
+
+      <section className={styles.cta_section}>
+        <h2>Prêt à rejoindre la communauté ?</h2>
+        <p>
+          Créez votre profil maintenant et commencez à explorer les talents de
+          la communauté CESI
+        </p>
+        {!loading && !user && (
+          <Link href="/auth/signup" className={styles.large_btn}>
+            Commencer Maintenant
+          </Link>
+        )}
+      </section>
+    </main>
   );
 }
